@@ -13,11 +13,13 @@ jest.mock('../components/ui/Card',()=>({Card:'Card'}));
 jest.mock('../components/ui/ProfileImage',()=>({ProfileImage:'ProfileImage'}));
 jest.mock('../components/ui/Button',()=>({Button:'Button'}));
 jest.mock('../components/ui/Typography',()=>({Heading:'Heading',Subheading:'Subheading',Body:'Body',Caption:'Caption'}));
+jest.mock('../utils/secure-storage', () => ({ secureStorage: { getItemAsync: jest.fn() } }));
 jest.mock('../utils/currency',()=>({useCurrencyConversion:()=>null}));
 jest.mock('../utils/chat-api', () => ({ createOrGetRoom: (...args: unknown[]) => mockCreateOrGetRoom(...args) }));
 jest.mock('../utils/payment-display',()=>({toPaymentDisplay:()=>({status:'Cash due',method:'Cash',collectionNote:'Pay guide directly'})}));
 jest.mock('lucide-react-native',()=>({ArrowLeft:'ArrowLeft',CalendarPlus:'CalendarPlus',CheckCircle:'CheckCircle',Clock:'Clock',MessageCircle:'MessageCircle',XCircle:'XCircle'}));
 import Screen from '../app/(app)/booking/[id]';
+import { StripeCheckoutAction } from '../components/StripeCheckoutAction';
 import {Alert,Linking,Platform} from 'react-native';
 let tree:any;
 const action=(label:string)=>tree.root.findAllByType('TouchableOpacity').find((x:any)=>x.props.accessibilityLabel===label);
@@ -79,4 +81,12 @@ it('offers retry after a room failure and sends the Thai schedule to the calenda
   expect(mockPush).toHaveBeenCalledWith('/chat/selected-booking-room');
   await act(async () => action('Add booking to calendar').props.onPress());
   expect(Linking.openURL).toHaveBeenCalledWith(expect.stringContaining('dates=20990102T020000Z/20990102T023000Z&ctz=Asia%2FBangkok'));
+});
+
+it('keeps the cash payment section and never mounts card Checkout on a confirmed cash trip', async () => {
+  mockBooking.customerId = 'person-1';
+  mockBooking.payment = { method: 'cash', status: 'pending' };
+  await act(async () => { tree = Renderer.create(<Screen />); });
+  expect(JSON.stringify(tree.toJSON())).toContain('Cash due');
+  expect(tree.root.findAllByType(StripeCheckoutAction)).toHaveLength(0);
 });
