@@ -4,7 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { designTokens, componentTokens } from '@/constants/design-tokens';
 import { Button } from '@/components/ui/Button';
-import { ProgressBar } from '@/components/ui/ProgressBar';
+import { GuideApplicationProgress } from '@/components/supplier/GuideApplicationProgress';
 import { FormField } from '@/components/ui/FormField';
 import { RadialGradient } from '@/components/ui/RadialGradient';
 import { Heading, Subheading, Body, Caption } from '@/components/ui/Typography';
@@ -199,12 +199,7 @@ export default function BasicInfoScreen() {
               Tell us about yourself as a Local Guide. This information helps customers understand your expertise and background.
             </Body>
 
-            <ProgressBar
-              currentStep={1}
-              totalSteps={8}
-              variant="gradient"
-              showLabels={false}
-            />
+            <GuideApplicationProgress step="basic-info" />
           </View>
           
           <Animated.View

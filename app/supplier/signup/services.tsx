@@ -5,7 +5,7 @@ import { useRouter } from 'expo-router';
 import { Plus, Edit2, Trash2 } from 'lucide-react-native';
 import { colors } from '@/constants/colors';
 import { Button } from '@/components/ui/Button';
-import { ProgressBar } from '@/components/ui/ProgressBar';
+import { GuideApplicationProgress } from '@/components/supplier/GuideApplicationProgress';
 import { ServiceForm } from '@/components/ui/ServiceForm';
 import { useSupplierStore } from '@/stores/supplier-store';
 import { Service } from '@/types/supplier';
@@ -96,10 +96,7 @@ export default function ServicesScreen() {
             Define the services you offer and set your pricing. You can add multiple services.
           </Text>
           
-          <ProgressBar
-            currentStep={6}
-            totalSteps={8}
-          />
+          <GuideApplicationProgress step="services" />
         </View>
         
         <View style={styles.form}>

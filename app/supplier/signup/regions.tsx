@@ -4,7 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { designTokens } from '@/constants/design-tokens';
 import { Button } from '@/components/ui/Button';
-import { ProgressBar } from '@/components/ui/ProgressBar';
+import { GuideApplicationProgress } from '@/components/supplier/GuideApplicationProgress';
 import { MultiSelect } from '@/components/ui/MultiSelect';
 import { useSupplierStore } from '@/stores/supplier-store';
 import { mockRegions } from '@/mocks/supplier-data';
@@ -64,10 +64,7 @@ export default function RegionsScreen() {
             Select the regions where you offer your services. This helps customers find you in their area.
           </Text>
           
-          <ProgressBar
-            currentStep={7}
-            totalSteps={8}
-          />
+          <GuideApplicationProgress step="regions" />
         </View>
         
         <View style={styles.form}>

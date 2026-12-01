@@ -6,7 +6,7 @@ import { Camera, AlertCircle, CheckCircle, Shield, Info } from 'lucide-react-nat
 import * as ExpoImagePicker from 'expo-image-picker';
 import { designTokens, componentTokens } from '@/constants/design-tokens';
 import { Button } from '@/components/ui/Button';
-import { ProgressBar } from '@/components/ui/ProgressBar';
+import { GuideApplicationProgress } from '@/components/supplier/GuideApplicationProgress';
 import { RadialGradient } from '@/components/ui/RadialGradient';
 import { Heading, Subheading, Body, Caption } from '@/components/ui/Typography';
 import { useSupplierStore } from '@/stores/supplier-store';
@@ -153,11 +153,7 @@ export default function VerificationScreen() {
               Verification helps travelers book with confidence. We securely review your identity before your Tirak guide profile goes live.
             </Subheading>
 
-            <ProgressBar
-              currentStep={2}
-              totalSteps={8}
-              variant="gradient"
-            />
+            <GuideApplicationProgress step="verification" />
           </View>
 
           <View style={styles.form}>
