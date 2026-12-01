@@ -103,7 +103,7 @@ export default function ReviewSubmitScreen() {
     localError || submissionError?.message || null;
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
+    <SafeAreaView style={styles.container}>
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}

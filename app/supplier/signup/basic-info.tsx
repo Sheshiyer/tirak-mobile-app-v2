@@ -181,7 +181,7 @@ export default function BasicInfoScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
+    <SafeAreaView style={styles.container}>
       <RadialGradient style={styles.background} />
 
       <KeyboardAvoidingView

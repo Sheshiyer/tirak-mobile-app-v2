@@ -129,7 +129,7 @@ export default function PhotosScreen() {
   
   return (
     <RadialGradient variant="appBackground" style={styles.container}>
-      <SafeAreaView style={styles.safeArea} edges={['bottom']}>
+      <SafeAreaView style={styles.safeArea}>
         <Animated.ScrollView
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}

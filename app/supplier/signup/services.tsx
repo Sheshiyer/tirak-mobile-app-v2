@@ -85,7 +85,7 @@ export default function ServicesScreen() {
   };
   
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
+    <SafeAreaView style={styles.container}>
       <ScrollView 
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
@@ -106,7 +106,7 @@ export default function ServicesScreen() {
               style={styles.addButton}
               onPress={handleAddService}
             >
-              <Plus size={16} color={colors.primary} />
+              <Plus size={16} color={colors.white} />
               <Text style={styles.addButtonText}>Add Service</Text>
             </TouchableOpacity>
           </View>
@@ -297,7 +297,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   addButtonText: {
-    color: colors.primary,
+    color: colors.white,
     fontWeight: 'bold',
     marginLeft: 4,
   },
