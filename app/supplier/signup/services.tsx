@@ -61,7 +61,7 @@ export default function ServicesScreen() {
   
   const validate = () => {
     if (signupData.services.length === 0) {
-      setError('Please add at least one service');
+      setError('Please add at least one experience');
       return false;
     }
     
@@ -91,9 +91,9 @@ export default function ServicesScreen() {
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.header}>
-          <Text style={styles.title}>Services & Pricing</Text>
+          <Text style={styles.title}>Experiences and pricing</Text>
           <Text style={styles.subtitle}>
-            Define the services you offer and set your pricing. You can add multiple services.
+            Add the experiences travelers can book and set your prices.
           </Text>
           
           <ProgressBar
@@ -104,21 +104,21 @@ export default function ServicesScreen() {
         
         <View style={styles.form}>
           <View style={styles.servicesHeader}>
-            <Text style={styles.servicesTitle}>Your Services</Text>
+            <Text style={styles.servicesTitle}>Your Experiences</Text>
             <TouchableOpacity
               style={styles.addButton}
               onPress={handleAddService}
             >
               <Plus size={16} color={colors.primary} />
-              <Text style={styles.addButtonText}>Add Service</Text>
+              <Text style={styles.addButtonText}>Add Experience</Text>
             </TouchableOpacity>
           </View>
           
           {signupData.services.length === 0 ? (
             <View style={styles.emptyState}>
-              <Text style={styles.emptyStateText}>No services added yet</Text>
+              <Text style={styles.emptyStateText}>No experiences added yet</Text>
               <Text style={styles.emptyStateSubtext}>
-                Tap "Add Service" to define what you offer to customers
+                Tap "Add Experience" to define what travelers can book
               </Text>
             </View>
           ) : (
@@ -195,10 +195,10 @@ export default function ServicesScreen() {
           )}
           
           <View style={styles.infoContainer}>
-            <Text style={styles.infoTitle}>Tips for setting services:</Text>
+            <Text style={styles.infoTitle}>Tips for listing experiences</Text>
             <View style={styles.tipItem}>
               <View style={styles.tipBullet} />
-              <Text style={styles.tipText}>Be clear about what's included in each service</Text>
+              <Text style={styles.tipText}>Be clear about what's included in each experience</Text>
             </View>
             <View style={styles.tipItem}>
               <View style={styles.tipBullet} />
@@ -206,7 +206,7 @@ export default function ServicesScreen() {
             </View>
             <View style={styles.tipItem}>
               <View style={styles.tipBullet} />
-              <Text style={styles.tipText}>Consider offering different service tiers or packages</Text>
+              <Text style={styles.tipText}>Consider offering different experience tiers or packages</Text>
             </View>
           </View>
         </View>

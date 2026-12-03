@@ -61,7 +61,7 @@ export default function RegionsScreen() {
         <View style={styles.header}>
           <Text style={styles.title}>Service Regions</Text>
           <Text style={styles.subtitle}>
-            Select the regions where you offer your services. This helps customers find you in their area.
+            Select the regions where you host experiences. This helps travelers find you in their area.
           </Text>
           
           <ProgressBar

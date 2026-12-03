@@ -108,7 +108,7 @@ export default function ReceiptScreen() {
             ? 'Your application has been approved. Provisioning is still pending for your account or trial, then activation and profile verification must complete before your profile is publicly listed.'
             : statusLabel === 'rejected'
               ? 'Your guide application was not approved at this time. You may contact support or submit an updated application.'
-              : 'Your guide application is pending review. If approved, provisioning happens first, then activation and profile verification continue before publication.'}
+              : 'Application pending review. After approval, activate your guide account. Complete experiences can appear in discovery once your guide profile is verified.'}
         </Text>
 
         {/* Receipt card */}

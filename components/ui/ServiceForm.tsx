@@ -43,7 +43,7 @@ export const ServiceForm: React.FC<ServiceFormProps> = ({
     const newErrors: Record<string, string> = {};
     
     if (!service.name.trim()) {
-      newErrors.name = 'Service name is required';
+      newErrors.name = 'Experience name is required';
     }
     
     if (!service.description.trim()) {
@@ -81,7 +81,7 @@ export const ServiceForm: React.FC<ServiceFormProps> = ({
       
       <View style={styles.form}>
         <View style={styles.formGroup}>
-          <Text style={styles.label}>Service Name</Text>
+          <Text style={styles.label}>Experience name</Text>
           <TextInput
             style={[styles.input, errors.name && styles.inputError]}
             value={service.name}
@@ -97,7 +97,7 @@ export const ServiceForm: React.FC<ServiceFormProps> = ({
             style={[styles.textArea, errors.description && styles.inputError]}
             value={service.description}
             onChangeText={(text) => handleChange('description', text)}
-            placeholder="Describe what's included in this service"
+            placeholder="Describe what travelers will do"
             multiline
             numberOfLines={4}
             textAlignVertical="top"
@@ -171,7 +171,7 @@ export const ServiceForm: React.FC<ServiceFormProps> = ({
           style={styles.cancelButton}
         />
         <Button
-          title={initialService ? 'Save Changes' : 'Add Service'}
+          title={initialService ? 'Save Changes' : 'Add Experience'}
           onPress={handleSubmit}
           style={styles.submitButton}
         />
