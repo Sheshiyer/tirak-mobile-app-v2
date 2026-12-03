@@ -5,7 +5,7 @@ import { useRouter } from 'expo-router';
 import * as ExpoImagePicker from 'expo-image-picker';
 import { designTokens, componentTokens } from '@/constants/design-tokens';
 import { Button } from '@/components/ui/Button';
-import { ProgressBar } from '@/components/ui/ProgressBar';
+import { GuideApplicationProgress } from '@/components/supplier/GuideApplicationProgress';
 import { ImagePicker } from '@/components/ui/ImagePicker';
 import { RadialGradient } from '@/components/ui/RadialGradient';
 import { Heading, Subheading, Body, Caption } from '@/components/ui/Typography';
@@ -129,7 +129,7 @@ export default function PhotosScreen() {
   
   return (
     <RadialGradient variant="appBackground" style={styles.container}>
-      <SafeAreaView style={styles.safeArea} edges={['bottom']}>
+      <SafeAreaView style={styles.safeArea}>
         <Animated.ScrollView
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
@@ -143,11 +143,7 @@ export default function PhotosScreen() {
               Showcase your expertise with high-quality photos of Thai cultural sites, local experiences, and yourself as a professional guide.
             </Subheading>
 
-            <ProgressBar
-              currentStep={3}
-              totalSteps={8}
-              variant="gradient"
-            />
+            <GuideApplicationProgress step="photos" />
           </View>
 
           <View style={styles.form}>

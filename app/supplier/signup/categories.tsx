@@ -4,7 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { designTokens, componentTokens } from '@/constants/design-tokens';
 import { Button } from '@/components/ui/Button';
-import { ProgressBar } from '@/components/ui/ProgressBar';
+import { GuideApplicationProgress } from '@/components/supplier/GuideApplicationProgress';
 import { MultiSelect } from '@/components/ui/MultiSelect';
 import { RadialGradient } from '@/components/ui/RadialGradient';
 import { Heading, Subheading, Body, Caption } from '@/components/ui/Typography';
@@ -114,7 +114,7 @@ export default function CategoriesScreen() {
   
   return (
     <RadialGradient variant="appBackground" style={styles.container}>
-      <SafeAreaView style={styles.safeArea} edges={['bottom']}>
+      <SafeAreaView style={styles.safeArea}>
         <Animated.ScrollView
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
@@ -128,11 +128,7 @@ export default function CategoriesScreen() {
               Choose up to 3 specialties that showcase your expertise as a Local Cultural Guide. This helps travelers find the perfect guide for their interests.
             </Subheading>
 
-            <ProgressBar
-              currentStep={4}
-              totalSteps={8}
-              variant="gradient"
-            />
+            <GuideApplicationProgress step="categories" />
           </View>
 
           <View style={styles.form}>

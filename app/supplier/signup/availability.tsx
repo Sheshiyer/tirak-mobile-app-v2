@@ -4,7 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { designTokens } from '@/constants/design-tokens';
 import { Button } from '@/components/ui/Button';
-import { ProgressBar } from '@/components/ui/ProgressBar';
+import { GuideApplicationProgress } from '@/components/supplier/GuideApplicationProgress';
 import { WeeklySchedule } from '@/components/ui/WeeklySchedule';
 import { useSupplierStore } from '@/stores/supplier-store';
 import type { WeeklySchedule as WeeklyScheduleType } from '@/types/supplier';
@@ -80,7 +80,7 @@ export default function AvailabilityScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
+    <SafeAreaView style={styles.container}>
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
@@ -92,7 +92,7 @@ export default function AvailabilityScreen() {
             interval.
           </Text>
 
-          <ProgressBar currentStep={8} totalSteps={8} />
+          <GuideApplicationProgress step="availability" />
         </View>
 
         <View style={styles.form}>

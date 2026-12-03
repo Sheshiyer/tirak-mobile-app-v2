@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/Button';
 import { RadialGradient } from '@/components/ui/RadialGradient';
 import { Logo } from '@/components/ui/Logo';
 import { Tagline } from '@/components/ui/Tagline';
-import { ProgressBar } from '@/components/ui/ProgressBar';
+import { GuideApplicationProgress } from '@/components/supplier/GuideApplicationProgress';
 import { useSupplierStore } from '@/stores/supplier-store';
 import { usePostHog } from 'posthog-react-native';
 
@@ -45,21 +45,7 @@ export default function SupplierSignup() {
             Create a verified guide profile travelers can trust. Add your details, photos, experiences, regions, and availability.
           </Text>
           
-          <ProgressBar
-            currentStep={1}
-            totalSteps={8}
-            showLabels={true}
-            labels={[
-              'Start',
-              'Info',
-              'Verify',
-              'Photos',
-              'Categories',
-              'Experiences',
-              'Regions',
-              'Schedule',
-            ]}
-          />
+          <GuideApplicationProgress />
           
           <View style={styles.stepsContainer}>
             <View style={styles.stepItem}>

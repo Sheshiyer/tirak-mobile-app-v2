@@ -5,7 +5,7 @@ import { useRouter } from 'expo-router';
 import { Plus, Edit2, Trash2 } from 'lucide-react-native';
 import { colors } from '@/constants/colors';
 import { Button } from '@/components/ui/Button';
-import { ProgressBar } from '@/components/ui/ProgressBar';
+import { GuideApplicationProgress } from '@/components/supplier/GuideApplicationProgress';
 import { ServiceForm } from '@/components/ui/ServiceForm';
 import { useSupplierStore } from '@/stores/supplier-store';
 import { Service } from '@/types/supplier';
@@ -85,7 +85,7 @@ export default function ServicesScreen() {
   };
   
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
+    <SafeAreaView style={styles.container}>
       <ScrollView 
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
@@ -96,10 +96,7 @@ export default function ServicesScreen() {
             Add the experiences travelers can book and set your prices.
           </Text>
           
-          <ProgressBar
-            currentStep={6}
-            totalSteps={8}
-          />
+          <GuideApplicationProgress step="services" />
         </View>
         
         <View style={styles.form}>
@@ -109,7 +106,7 @@ export default function ServicesScreen() {
               style={styles.addButton}
               onPress={handleAddService}
             >
-              <Plus size={16} color={colors.primary} />
+              <Plus size={16} color={colors.white} />
               <Text style={styles.addButtonText}>Add Experience</Text>
             </TouchableOpacity>
           </View>
@@ -300,7 +297,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   addButtonText: {
-    color: colors.primary,
+    color: colors.white,
     fontWeight: 'bold',
     marginLeft: 4,
   },

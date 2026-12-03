@@ -11,7 +11,7 @@ import { useRouter } from 'expo-router';
 import { AlertCircle, Shield, FileText, MapPin, Clock } from 'lucide-react-native';
 import { designTokens } from '@/constants/design-tokens';
 import { Button } from '@/components/ui/Button';
-import { ProgressBar } from '@/components/ui/ProgressBar';
+import { GuideApplicationProgress } from '@/components/supplier/GuideApplicationProgress';
 import { useSupplierStore } from '@/stores/supplier-store';
 import { mockRegions } from '@/mocks/supplier-data';
 import { mockCategories } from '@/mocks/supplier-data';
@@ -103,7 +103,7 @@ export default function ReviewSubmitScreen() {
     localError || submissionError?.message || null;
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
+    <SafeAreaView style={styles.container}>
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
@@ -114,7 +114,7 @@ export default function ReviewSubmitScreen() {
             Review your guide application before submitting. Your application
             will be reviewed by our team.
           </Text>
-          <ProgressBar currentStep={8} totalSteps={8} />
+          <GuideApplicationProgress step="payment" />
         </View>
 
         {/* Profile Summary */}
