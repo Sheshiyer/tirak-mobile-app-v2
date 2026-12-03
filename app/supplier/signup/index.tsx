@@ -39,7 +39,7 @@ export default function SupplierSignup() {
         </View>
         
         <View style={styles.card}>
-          <Text style={styles.title}>Become a Tirak Local Guide</Text>
+          <Text style={styles.title}>Apply to be a guide</Text>
           
           <Text style={styles.description}>
             Create a verified guide profile travelers can trust. Add your details, photos, experiences, regions, and availability.
@@ -137,7 +137,7 @@ export default function SupplierSignup() {
                 <Text style={styles.stepNumberText}>8</Text>
               </View>
               <View style={styles.stepContent}>
-                <Text style={styles.stepTitle}>Submit Application</Text>
+                <Text style={styles.stepTitle}>Submit guide application</Text>
                 <Text style={styles.stepDescription}>
                   Review and submit your guide application
                 </Text>

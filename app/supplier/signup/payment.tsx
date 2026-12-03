@@ -237,7 +237,7 @@ export default function ReviewSubmitScreen() {
             disabled={isSubmitting}
           />
           <Button
-            title={isSubmitting ? 'Submitting...' : 'Submit Application'}
+            title={isSubmitting ? 'Submitting...' : 'Submit guide application'}
             onPress={handleSubmit}
             style={styles.nextButton}
             loading={isSubmitting}
