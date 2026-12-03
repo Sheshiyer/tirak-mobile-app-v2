@@ -72,7 +72,7 @@ export const ServiceForm: React.FC<ServiceFormProps> = ({
     <View style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.title}>
-          {initialService ? 'Edit Service' : 'Add New Service'}
+          {initialService ? 'Edit Experience' : 'New Experience'}
         </Text>
         <TouchableOpacity onPress={onCancel} style={styles.closeButton}>
           <X size={24} color={colors.darkGray} />
@@ -157,8 +157,8 @@ export const ServiceForm: React.FC<ServiceFormProps> = ({
           </View>
           <Text style={styles.switchHelp}>
             {service.isActive
-              ? 'This service will be visible to customers'
-              : 'This service will be hidden from customers'}
+              ? 'This experience can appear in discovery after your guide profile is verified'
+              : 'This experience will stay hidden from travelers'}
           </Text>
         </View>
       </View>

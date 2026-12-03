@@ -109,7 +109,7 @@ export default function RegionsScreen() {
           <View style={styles.infoContainer}>
             <Text style={styles.infoTitle}>Why regions matter:</Text>
             <Text style={styles.infoText}>
-              Selecting regions helps customers find companions in their area. You can select multiple regions if you're willing to travel or provide services in different locations.
+              Choose the regions where you can host experiences. Travelers can use these regions to find local guides.
             </Text>
           </View>
         </View>

@@ -90,7 +90,7 @@ export default function PhotosScreen() {
   
   const validate = () => {
     if (signupData.photos.length === 0) {
-      setError('Please upload at least one photo to showcase your Cultural Guide services');
+      setError('Please upload at least one photo that shows the experiences you offer');
       // Trigger shake animation for error
       Animated.sequence([
         Animated.timing(shakeAnimation, {
