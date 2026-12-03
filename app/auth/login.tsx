@@ -20,12 +20,16 @@ import {
   type ReviewAccountKey,
 } from '@/constants/review-mode';
 import { isDemoModeEnabled } from '@/utils/demo-mode';
+import { API_BASE_URL } from '@/constants/api';
+import { checkoutReturnTarget, isCheckoutReturnEnabled } from '@/utils/stripe-return';
 
 const AnimatedLinearGradient = Animated.createAnimatedComponent(LinearGradient);
 
 export default function LoginScreen() {
   const { t } = useTranslation();
-  const { demo } = useLocalSearchParams<{ demo?: string }>();
+  const { demo, checkoutAction, bookingId } = useLocalSearchParams<{
+    demo?: string; checkoutAction?: string | string[]; bookingId?: string | string[];
+  }>();
   const demoAccount = useMemo(() => {
     const accounts: Record<string, { email: string }> = {
       customer: { email: 'test.customer.tirak@gmail.com' },
@@ -136,7 +140,9 @@ export default function LoginScreen() {
       try {
         await login(formData.email, formData.password);
         SoundManager.play('loginSuccess');
-        router.replace('/(app)');
+        const target = Platform.OS === 'web' && isCheckoutReturnEnabled(API_BASE_URL)
+          ? checkoutReturnTarget(checkoutAction, bookingId) : null;
+        router.replace(target ?? '/(app)');
       } catch (err) {
         logger.warn('Login failed:', err instanceof Error ? err.message : err);
         // Don't navigate on error - stay on login screen to show error

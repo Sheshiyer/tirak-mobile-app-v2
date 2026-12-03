@@ -1198,5 +1198,24 @@
     "sms": "SMS reminders",
     "smsDescription": "Choose whether to receive booking reminders by text message.",
     "note": "These are delivery preferences. Saving a preference does not confirm that a push, email, or SMS has been delivered."
+  },
+  "stripeAction": {
+    "payByCard": "Pay by card",
+    "paused": "Card checkout is unavailable for this booking."
+  },
+  "stripeReturn": {
+    "title": "Checkout status",
+    "pending": "Checking your booking payment status…",
+    "not_started": "Checkout has not started for this booking.",
+    "creating": "Checkout is being prepared. Refresh to check again.",
+    "open": "Payment has not been confirmed. Refresh to check again.",
+    "expired": "This Checkout session expired.",
+    "paid": "Your payment is confirmed.",
+    "unavailable": "This booking is unavailable.",
+    "error": "Payment status is temporarily unavailable.",
+    "reauthenticate": "Sign in again to check this booking.",
+    "signIn": "Sign in",
+    "refresh": "Refresh status",
+    "trips": "Back to bookings"
   }
 }

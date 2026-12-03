@@ -9,6 +9,7 @@ import { designTokens } from '@/constants/design-tokens';
 import { useBookingQuery, useUpdateBookingStatus } from '@/services/api/booking/booking';
 import { ProfileImage } from '@/components/ui/ProfileImage';
 import { Button } from '@/components/ui/Button';
+import { StripeCheckoutAction } from '@/components/StripeCheckoutAction';
 import { useAuthStore } from '@/stores/auth-store';
 import { useCurrencyConversion } from '@/utils/currency';
 import { createOrGetRoom } from '@/utils/chat-api';
@@ -131,6 +132,10 @@ const BookingDetailsScreen = () => {
     }
   };
 
+  const paymentMethod = booking.payment?.method ?? booking.paymentMethod?.type;
+  const canOfferCard = isAuthenticated && user?.userType === 'customer' && user.id === booking.customerId
+    && id === booking.id && booking.status === 'confirmed' && booking.paymentStatus === 'pending'
+    && (!paymentMethod || paymentMethod === 'card' || paymentMethod === 'stripe');
   const paymentDisplay = toPaymentDisplay(booking.payment ?? {
     method: booking.paymentMethod?.type,
     status: booking.paymentStatus,
@@ -331,6 +336,7 @@ const BookingDetailsScreen = () => {
             <Subheading>Payment</Subheading>
             <Body>{paymentDisplay.status}</Body>
             <Caption style={styles.cashNote}>{paymentDisplay.method}</Caption>
+            {canOfferCard && <StripeCheckoutAction bookingId={booking.id} travelerId={user.id} />}
           </View>
           
           <View style={styles.section}>
